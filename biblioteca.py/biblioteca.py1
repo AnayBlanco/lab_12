@@ -1,0 +1,86 @@
+class Libro:
+    def __init__(self, titulo, autor, anio):
+        self.titulo = titulo
+        self.autor = autor
+        self.anio = anio
+        self._disponible = True
+
+    def prestar(self):
+        if self._disponible:
+            self._disponible = False
+            return True
+        return False
+
+    def devolver(self):
+        self._disponible = True
+
+    def mostrar_info(self):
+        estado = "Disponible" if self._disponible else "Prestado"
+        return f"Título: '{self.titulo}' | Autor: {self.autor} ({self.anio}) | Estado: {estado}"
+
+
+class Biblioteca:
+    def __init__(self):
+        self.libros = []
+
+    def agregar_libro(self, libro):
+        self.libros.append(libro)
+
+    def buscar_por_titulo(self, titulo):
+        for libro in self.libros:
+            if libro.titulo.lower() == titulo.lower():
+                return libro
+        return None
+
+
+# ==========================================
+# PRUEBAS OBLIGATORIAS
+# ==========================================
+if __name__ == "__main__":
+    # a. Crear una Biblioteca y tres objetos Libro diferentes
+    mi_biblioteca = Biblioteca()
+
+    libro1 = Libro("Cien años de soledad", "Gabriel García Márquez", 1967)
+    libro2 = Libro("1984", "George Orwell", 1949)
+    libro3 = Libro("El Principito", "Antoine de Saint-Exupéry", 1943)
+
+    # b. Agregar los tres libros al catálogo
+    mi_biblioteca.agregar_libro(libro1)
+    mi_biblioteca.agregar_libro(libro2)
+    mi_biblioteca.agregar_libro(libro3)
+
+    # c. Buscar un libro por su título, verificar que fue encontrado y mostrar su información
+    print("--- Búsqueda de libro ---")
+    libro_buscado = mi_biblioteca.buscar_por_titulo("1984")
+    if libro_buscado is not None:
+        print("Libro encontrado:")
+        print(libro_buscado.mostrar_info())
+    else:
+        print("El libro no se encontró en el catálogo.")
+
+    # d. Prestarlo, mostrar nuevamente la información y comprobar que cambió a "Prestado"
+    print("\n--- Primer intento de préstamo ---")
+    if libro_buscado.prestar():
+        print("Préstamo realizado con éxito.")
+    else:
+        print("No se pudo realizar el préstamo.")
+    print(libro_buscado.mostrar_info())
+
+    # e. Intentar prestarlo otra vez: no debe producirse un segundo préstamo
+    print("\n--- Segundo intento de préstamo (debe rechazarse) ---")
+    if libro_buscado.prestar():
+        print("Préstamo realizado con éxito.")
+    else:
+        print("Operación rechazada: el libro ya se encuentra prestado.")
+    print(libro_buscado.mostrar_info())
+
+    # f. Devolverlo y comprobar que su estado es "Disponible"
+    print("\n--- Devolución del libro ---")
+    libro_buscado.devolver()
+    print("Libro devuelto.")
+    print(libro_buscado.mostrar_info())
+
+    # g. Buscar un título inexistente y comprobar que se obtiene None
+    print("\n--- Búsqueda de libro inexistente ---")
+    libro_inexistente = mi_biblioteca.buscar_por_titulo("Don Quijote de la Mancha")
+    print(f"Resultado de búsqueda inexistente: {libro_inexistente}")
